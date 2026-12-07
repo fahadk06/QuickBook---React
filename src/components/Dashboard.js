@@ -6,11 +6,114 @@ import "./Dashboard.css";
 
 const Dashboard = ({ showAlert }) => {
   const { notes } = useContext(notecontext);
+
   const [activeView, setActiveView] = useState("dashboard");
 
-  const totalNotes = notes.length;
-  const pinnedNotes = notes.filter((note) => note.pinned).length;
-  const unpinnedNotes = totalNotes - pinnedNotes;
+  // Calculate dynamic statistics
+  const activeNotes = notes.filter(
+    (note) => !note.archived && !note.trashed
+  );
+
+  const totalNotes = activeNotes.length;
+
+  const pinnedNotes = activeNotes.filter(
+    (note) => note.pinned
+  ).length;
+
+  const archivedNotes = notes.filter(
+    (note) => note.archived && !note.trashed
+  ).length;
+
+  const trashedNotes = notes.filter(
+    (note) => note.trashed
+  ).length;
+
+  // Sidebar navigation
+  const menuItems = [
+    {
+      id: "dashboard",
+      label: "Dashboard",
+      icon: "fas fa-th-large"
+    },
+    {
+      id: "all",
+      label: "All Notes",
+      icon: "fas fa-sticky-note",
+      count: totalNotes
+    },
+    {
+      id: "pinned",
+      label: "Pinned Notes",
+      icon: "fas fa-thumbtack",
+      count: pinnedNotes
+    },
+    {
+      id: "archive",
+      label: "Archive",
+      icon: "fas fa-archive",
+      count: archivedNotes
+    },
+    {
+      id: "trash",
+      label: "Trash",
+      icon: "fas fa-trash-alt",
+      count: trashedNotes
+    }
+  ];
+
+  // Statistics cards
+  const statistics = [
+    {
+      label: "Active Notes",
+      count: totalNotes,
+      icon: "fas fa-sticky-note",
+      color: "qb-icon-blue",
+      view: "all"
+    },
+    {
+      label: "Pinned Notes",
+      count: pinnedNotes,
+      icon: "fas fa-thumbtack",
+      color: "qb-icon-orange",
+      view: "pinned"
+    },
+    {
+      label: "Archived Notes",
+      count: archivedNotes,
+      icon: "fas fa-archive",
+      color: "qb-icon-green",
+      view: "archive"
+    },
+    {
+      label: "Trash",
+      count: trashedNotes,
+      icon: "fas fa-trash-alt",
+      color: "qb-icon-red",
+      view: "trash"
+    }
+  ];
+
+  const pageDetails = {
+    all: {
+      title: "All Notes",
+      description: "Manage and organize all your active notes."
+    },
+
+    pinned: {
+      title: "Pinned Notes",
+      description: "Quick access to your important notes."
+    },
+
+    archive: {
+      title: "Archive",
+      description: "Manage notes stored away from your workspace."
+    },
+
+    trash: {
+      title: "Trash",
+      description: "Restore or permanently delete your removed notes."
+    }
+  };
 
   return (
     <div className="qb-dashboard">
@@ -25,61 +128,50 @@ const Dashboard = ({ showAlert }) => {
 
         <p className="qb-sidebar-label">MENU</p>
 
-        <button
-          className={`qb-sidebar-link ${
-            activeView === "dashboard" ? "active" : ""
-          }`}
-          onClick={() => setActiveView("dashboard")}
-        >
-          <i className="fas fa-th-large"></i>
-          Dashboard
-        </button>
+        {menuItems.map((item) => (
 
-        <button
-          className={`qb-sidebar-link ${
-            activeView === "all" ? "active" : ""
-          }`}
-          onClick={() => setActiveView("all")}
-        >
-          <i className="fas fa-sticky-note"></i>
-          All Notes
-          <span className="qb-count">{totalNotes}</span>
-        </button>
+          <button
+            key={item.id}
+            type="button"
+            className={`qb-sidebar-link ${
+              activeView === item.id ? "active" : ""
+            }`}
+            onClick={() => setActiveView(item.id)}
+          >
 
-        <button
-          className={`qb-sidebar-link ${
-            activeView === "pinned" ? "active" : ""
-          }`}
-          onClick={() => setActiveView("pinned")}
-        >
-          <i className="fas fa-thumbtack"></i>
-          Pinned Notes
-          <span className="qb-count">{pinnedNotes}</span>
-        </button>
+            <i className={item.icon}></i>
 
-        <button className="qb-sidebar-link" disabled>
-          <i className="fas fa-archive"></i>
-          Archive
-          <small>Soon</small>
-        </button>
+            {item.label}
 
-        <button className="qb-sidebar-link" disabled>
-          <i className="fas fa-trash-alt"></i>
-          Trash
-          <small>Soon</small>
-        </button>
+            {item.count !== undefined && (
+              <span className="qb-count">
+                {item.count}
+              </span>
+            )}
+
+          </button>
+
+        ))}
 
         <hr />
 
-        <p className="qb-sidebar-label">PREFERENCES</p>
+        <p className="qb-sidebar-label">
+          PREFERENCES
+        </p>
 
-        <button className="qb-sidebar-link" disabled>
+        <button
+          className="qb-sidebar-link"
+          disabled
+        >
           <i className="fas fa-moon"></i>
           Dark Mode
           <small>Soon</small>
         </button>
 
-        <button className="qb-sidebar-link" disabled>
+        <button
+          className="qb-sidebar-link"
+          disabled
+        >
           <i className="fas fa-user-circle"></i>
           My Profile
           <small>Soon</small>
@@ -92,14 +184,17 @@ const Dashboard = ({ showAlert }) => {
 
       </aside>
 
-      {/* Main Dashboard */}
+      {/* Main dashboard */}
       <main className="qb-dashboard-main">
 
         {activeView === "dashboard" && (
           <>
+
+            {/* Welcome banner */}
             <div className="qb-welcome-banner">
 
               <div>
+
                 <span className="qb-welcome-label">
                   YOUR PERSONAL WORKSPACE
                 </span>
@@ -116,73 +211,75 @@ const Dashboard = ({ showAlert }) => {
                   onClick={() => {
                     document
                       .getElementById("qb-notes-section")
-                      ?.scrollIntoView({ behavior: "smooth" });
+                      ?.scrollIntoView({
+                        behavior: "smooth"
+                      });
                   }}
                 >
+
                   <i className="fas fa-plus me-2"></i>
+
                   Manage Notes
+
                 </button>
+
               </div>
 
               <i className="fas fa-book-open qb-welcome-icon"></i>
 
             </div>
 
-            {/* Statistics */}
+            {/* Dynamic statistics */}
             <div className="qb-stats-grid">
 
-              <div className="qb-stat-card">
-                <div className="qb-stat-icon qb-icon-blue">
-                  <i className="fas fa-sticky-note"></i>
-                </div>
-                <div>
-                  <p>Total Notes</p>
-                  <h2>{totalNotes}</h2>
-                </div>
-              </div>
+              {statistics.map((stat) => (
 
-              <div className="qb-stat-card">
-                <div className="qb-stat-icon qb-icon-orange">
-                  <i className="fas fa-thumbtack"></i>
-                </div>
-                <div>
-                  <p>Pinned Notes</p>
-                  <h2>{pinnedNotes}</h2>
-                </div>
-              </div>
+                <button
+                  key={stat.view}
+                  type="button"
+                  className="qb-stat-card"
+                  onClick={() => setActiveView(stat.view)}
+                >
 
-              <div className="qb-stat-card">
-                <div className="qb-stat-icon qb-icon-green">
-                  <i className="fas fa-folder-open"></i>
-                </div>
-                <div>
-                  <p>Other Notes</p>
-                  <h2>{unpinnedNotes}</h2>
-                </div>
-              </div>
+                  <div className={`qb-stat-icon ${stat.color}`}>
+
+                    <i className={stat.icon}></i>
+
+                  </div>
+
+                  <div>
+
+                    <p>{stat.label}</p>
+
+                    <h2>{stat.count}</h2>
+
+                  </div>
+
+                </button>
+
+              ))}
 
             </div>
+
           </>
         )}
 
+        {/* Dynamic page heading */}
         {activeView !== "dashboard" && (
           <div className="qb-page-heading">
-            <h2>
-              {activeView === "pinned"
-                ? "Pinned Notes"
-                : "All Notes"}
-            </h2>
 
-            <p>
-              {activeView === "pinned"
-                ? "Quick access to your important notes."
-                : "Manage and organize all your notes."}
-            </p>
+            <h2>{pageDetails[activeView].title}</h2>
+
+            <p>{pageDetails[activeView].description}</p>
+
           </div>
         )}
 
-        {/* Existing Notes Component */}
-        <section id="qb-notes-section" className="qb-notes-section">
+        {/* Notes component */}
+        <section
+          id="qb-notes-section"
+          className="qb-notes-section"
+        >
 
           <Notes
             showAlert={showAlert}
