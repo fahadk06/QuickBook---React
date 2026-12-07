@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Notes from './Notes';
+import Dashboard from './Dashboard';
 
 const Home = (props) => {
   const { showAlert } = props;
@@ -11,7 +11,7 @@ const Home = (props) => {
     <div className="home-page">
 
       {isLoggedIn ? (
-        <Notes showAlert={showAlert} />
+      <Dashboard showAlert={showAlert} />
       ) : (
         <>
           {/* Hero Section */}
