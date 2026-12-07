@@ -3,11 +3,13 @@ import { useNavigate } from "react-router-dom";
 import notecontext from "../context/notes/NotesContext";
 import Noteitem from "./Noteitem";
 import AddNote from "./AddNote";
+import SearchBar from "./SearchBar";
 
 const Notes = (props) => {
   const context = useContext(notecontext);
   let navigate = useNavigate();
   const { notes, getNotes, editNote } = context;
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     if (localStorage.getItem('token')) {
@@ -37,12 +39,24 @@ const Notes = (props) => {
     setNote({ ...note, [e.target.name]: e.target.value })
   }
 
+  // Search: keep notes whose title, description or tag contains the text
+  const query = searchTerm.trim().toLowerCase();
+  const filteredNotes = notes.filter((n) =>
+    n.title.toLowerCase().includes(query) ||
+    n.description.toLowerCase().includes(query) ||
+    (n.tag || "").toLowerCase().includes(query)
+  );
+
+  // Pin: split the result into pinned notes and the rest
+  const pinnedNotes = filteredNotes.filter((n) => n.pinned);
+  const otherNotes = filteredNotes.filter((n) => !n.pinned);
+
   return (
     <>
       <AddNote showAlert={props.showAlert} />
       <button ref={ref} type="button" className="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#exampleModal">Launch demo modal</button>
 
-      <div className="modal fade" id="exampleModal" tabIndex="-1" aria-labelledby="exampleModalLabel"  aria-hidden="true">
+      <div className="modal fade" id="exampleModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div className="modal-dialog">
           <div className="modal-content">
             <div className="modal-header">
@@ -50,38 +64,59 @@ const Notes = (props) => {
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div className="modal-body">
-                <form>
-          <div className="mb-3">
-            <label htmlFor="title" className="form-label">Title</label>
-            <input type="text" className="form-control"  id="etitle" name="etitle" value={note.etitle}aria-describedby="emailHelp" onChange={onChange} minLength="5" required/>
-          </div>
-          <div className="mb-3">
-            <label htmlFor="edescription" className="form-label">Description</label>
-            <input type="text" className="form-control" id="edescription" name="edescription" value={note.edescription} onChange={onChange} minLength="5" required/>
-          </div>
-          <div className="mb-3">
-            <label htmlFor="etag" className="form-label">Tag</label>
-            <input type="text" className="form-control" id="etag" name="etag" value={note.etag} onChange={onChange} minLength="5" required/>
-          </div>
-        </form>
+              <form>
+                <div className="mb-3">
+                  <label htmlFor="etitle" className="form-label">Title</label>
+                  <input type="text" className="form-control" id="etitle" name="etitle" value={note.etitle} onChange={onChange} minLength="5" required />
+                </div>
+                <div className="mb-3">
+                  <label htmlFor="edescription" className="form-label">Description</label>
+                  <input type="text" className="form-control" id="edescription" name="edescription" value={note.edescription} onChange={onChange} minLength="5" required />
+                </div>
+                <div className="mb-3">
+                  <label htmlFor="etag" className="form-label">Tag</label>
+                  <input type="text" className="form-control" id="etag" name="etag" value={note.etag} onChange={onChange} minLength="5" required />
+                </div>
+              </form>
             </div>
             <div className="modal-footer">
-              <button ref={refClose}type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button> 
+              <button ref={refClose} type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
               <button disabled={note.etitle.length < 5 || note.edescription.length < 5} onClick={handleClick} type="button" className="btn btn-primary">Update Note</button>
             </div>
           </div>
         </div>
       </div>
-      <div className="row my-3">
+
+      <div className="my-3">
         <h2>Your Notes</h2>
-        <div className = "container mx-2">
-        {notes.length === 0 && ' No notes to display'}
-        </div>
-        {notes.map((note) => {
-          return (
-            <Noteitem key={note._id} updateNote={updateNote} showAlert={props.showAlert} note={note} />
-          );
-        })}
+        <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+
+        {notes.length === 0 && <p className="text-muted text-center my-5">No notes yet. Add your first note above.</p>}
+        {notes.length > 0 && filteredNotes.length === 0 && (
+          <p className="text-muted text-center my-5">No notes match your search</p>
+        )}
+
+        {pinnedNotes.length > 0 && (
+          <>
+            <h5 className="mt-3">Pinned</h5>
+            <div className="row">
+              {pinnedNotes.map((n) => (
+                <Noteitem key={n._id} updateNote={updateNote} showAlert={props.showAlert} note={n} />
+              ))}
+            </div>
+          </>
+        )}
+
+        {otherNotes.length > 0 && (
+          <>
+            {pinnedNotes.length > 0 && <h5 className="mt-3">Others</h5>}
+            <div className="row">
+              {otherNotes.map((n) => (
+                <Noteitem key={n._id} updateNote={updateNote} showAlert={props.showAlert} note={n} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </>
   );

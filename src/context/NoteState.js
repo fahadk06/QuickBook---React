@@ -67,8 +67,25 @@ const NoteState = (props) => {
     }
   }
 
+  // Pin or unpin a note
+  const pinNote = async (id, pinned) => {
+    const response = await fetch(`${host}/api/notes/updatenote/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "auth-token": localStorage.getItem('token')
+      },
+      body: JSON.stringify({ pinned })
+    });
+    if (response.ok) {
+      setNotes(notes.map((note) =>
+        note._id === id ? { ...note, pinned } : note
+      ));
+    }
+  }
+
   return (
-    <NotesContext.Provider value={{ notes, addNote, deleteNote, editNote, getNotes }}>
+<NotesContext.Provider value={{ notes, addNote, deleteNote, editNote, getNotes, pinNote }}>
       {props.children}
     </NotesContext.Provider>
   )
