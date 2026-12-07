@@ -4,10 +4,16 @@ import notecontext from "../context/notes/NotesContext";
 import Notes from "./Notes";
 import "./Dashboard.css";
 
-const Dashboard = ({ showAlert }) => {
+const Dashboard = ({
+  showAlert,
+  darkMode,
+  toggleDarkMode
+}) => {
   const { notes } = useContext(notecontext);
 
   const [activeView, setActiveView] = useState("dashboard");
+  // Dark Mode preference
+
 
   // Calculate dynamic statistics
   const activeNotes = notes.filter(
@@ -159,14 +165,22 @@ const Dashboard = ({ showAlert }) => {
           PREFERENCES
         </p>
 
-        <button
-          className="qb-sidebar-link"
-          disabled
-        >
-          <i className="fas fa-moon"></i>
-          Dark Mode
-          <small>Soon</small>
-        </button>
+       <button
+  type="button"
+  className="qb-sidebar-link qb-theme-button"
+  onClick={toggleDarkMode}
+  aria-pressed={darkMode}
+>
+  <i className={darkMode ? "fas fa-sun" : "fas fa-moon"}></i>
+
+  <span>
+    {darkMode ? "Light Mode" : "Dark Mode"}
+  </span>
+
+  <span className={`qb-theme-switch ${darkMode ? "enabled" : ""}`}>
+    <span className="qb-theme-switch-knob"></span>
+  </span>
+</button>
 
         <button
           className="qb-sidebar-link"

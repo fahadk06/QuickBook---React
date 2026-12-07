@@ -504,3 +504,566 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================
+   PHASE 3: DARK MODE
+========================================= */
+
+/* Theme toggle switch */
+
+.qb-theme-button {
+  display: flex;
+  align-items: center;
+}
+
+.qb-theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 19px;
+  flex-shrink: 0;
+  margin-left: auto;
+  background: #cbd5e1;
+  border-radius: 20px;
+  transition: background 0.25s ease;
+}
+
+.qb-theme-switch-knob {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 3px;
+  left: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+.qb-theme-switch.enabled {
+  background: #6366f1;
+}
+
+.qb-theme-switch.enabled .qb-theme-switch-knob {
+  transform: translateX(15px);
+}
+
+/* Smooth theme transitions */
+
+body,
+.qb-dashboard,
+.qb-sidebar,
+.qb-dashboard-main,
+.qb-stat-card,
+.qb-notes-section,
+.qb-dashboard .note-card,
+.qb-dashboard .form-control,
+.qb-dashboard .modal-content {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Dark theme variables */
+
+body.qb-dark-mode {
+  --qb-dark-bg: #0f172a;
+  --qb-dark-surface: #1e293b;
+  --qb-dark-input: #111827;
+  --qb-dark-border: #334155;
+  --qb-dark-text: #f1f5f9;
+  --qb-dark-muted: #94a3b8;
+  --qb-dark-accent: #818cf8;
+
+  color-scheme: dark;
+  background-color: var(--qb-dark-bg) !important;
+  color: var(--qb-dark-text);
+}
+
+/* Dashboard background */
+
+.qb-dark-mode .qb-dashboard,
+.qb-dark-mode .qb-dashboard-main {
+  background-color: var(--qb-dark-bg);
+  color: var(--qb-dark-text);
+}
+
+/* Sidebar */
+
+.qb-dark-mode .qb-sidebar {
+  background-color: var(--qb-dark-surface);
+  border-color: var(--qb-dark-border);
+}
+
+.qb-dark-mode .qb-sidebar-brand {
+  color: var(--qb-dark-text);
+}
+
+.qb-dark-mode .qb-sidebar-brand i {
+  color: var(--qb-dark-accent);
+}
+
+.qb-dark-mode .qb-sidebar-label {
+  color: var(--qb-dark-muted);
+}
+
+.qb-dark-mode .qb-sidebar-link {
+  color: #cbd5e1;
+}
+
+.qb-dark-mode .qb-sidebar-link:hover:not(:disabled) {
+  background: #334155;
+  color: #ffffff;
+}
+
+.qb-dark-mode .qb-sidebar-link.active {
+  background: #312e81;
+  color: #c7d2fe;
+}
+
+.qb-dark-mode .qb-sidebar-link small {
+  background: #334155;
+  color: #94a3b8;
+}
+
+.qb-dark-mode .qb-count {
+  background: #3730a3;
+  color: #e0e7ff;
+}
+
+.qb-dark-mode .qb-sidebar-footer strong {
+  color: var(--qb-dark-text);
+}
+
+.qb-dark-mode .qb-sidebar-footer p {
+  color: var(--qb-dark-muted);
+}
+
+.qb-dark-mode hr {
+  border-color: var(--qb-dark-border);
+}
+
+/* Welcome banner */
+
+.qb-dark-mode .qb-welcome-banner {
+  background: linear-gradient(
+    135deg,
+    #312e81,
+    #4338ca,
+    #4f46e5
+  );
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Dashboard statistics */
+
+.qb-dark-mode .qb-stat-card {
+  background: var(--qb-dark-surface);
+  border-color: var(--qb-dark-border);
+  box-shadow: none;
+}
+
+.qb-dark-mode .qb-stat-card:hover {
+  border-color: #6366f1;
+}
+
+.qb-dark-mode .qb-stat-card h2 {
+  color: var(--qb-dark-text);
+}
+
+.qb-dark-mode .qb-stat-card p {
+  color: var(--qb-dark-muted);
+}
+
+.qb-dark-mode .qb-icon-blue {
+  background: #312e81;
+  color: #a5b4fc;
+}
+
+.qb-dark-mode .qb-icon-orange {
+  background: #431407;
+  color: #fb923c;
+}
+
+.qb-dark-mode .qb-icon-green {
+  background: #052e16;
+  color: #4ade80;
+}
+
+.qb-dark-mode .qb-icon-red {
+  background: #450a0a;
+  color: #f87171;
+}
+
+/* Notes section */
+
+.qb-dark-mode .qb-notes-section {
+  background: var(--qb-dark-surface);
+  border-color: var(--qb-dark-border);
+}
+
+/* Headings */
+
+.qb-dark-mode .qb-dashboard h2,
+.qb-dark-mode .qb-dashboard h3,
+.qb-dark-mode .qb-dashboard h4,
+.qb-dark-mode .qb-dashboard h5,
+.qb-dark-mode .qb-page-heading h2 {
+  color: var(--qb-dark-text);
+}
+
+.qb-dark-mode .qb-page-heading p {
+  color: var(--qb-dark-muted);
+}
+
+/* Bootstrap cards and Add Note form */
+
+.qb-dark-mode .qb-dashboard .card {
+  background-color: var(--qb-dark-surface) !important;
+  color: var(--qb-dark-text);
+  border-color: var(--qb-dark-border);
+  box-shadow: none;
+}
+
+.qb-dark-mode .qb-dashboard .bg-white,
+.qb-dark-mode .qb-dashboard .bg-light {
+  background-color: var(--qb-dark-surface) !important;
+}
+
+.qb-dark-mode .qb-dashboard .text-dark {
+  color: var(--qb-dark-text) !important;
+}
+
+.qb-dark-mode .qb-dashboard .form-label {
+  color: var(--qb-dark-text);
+}
+
+/* Input fields, search and text areas */
+
+.qb-dark-mode .qb-dashboard .form-control,
+.qb-dark-mode .qb-dashboard .form-select,
+.qb-dark-mode .qb-dashboard .input-group-text,
+.qb-dark-mode .qb-dashboard input,
+.qb-dark-mode .qb-dashboard textarea {
+  background-color: var(--qb-dark-input) !important;
+  color: var(--qb-dark-text) !important;
+  border-color: var(--qb-dark-border) !important;
+}
+
+.qb-dark-mode .qb-dashboard input::placeholder,
+.qb-dark-mode .qb-dashboard textarea::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+.qb-dark-mode .qb-dashboard .form-control:focus {
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* Note cards */
+
+.qb-dark-mode .qb-dashboard .note-card {
+  background-color: #172033 !important;
+  border-color: var(--qb-dark-border);
+}
+
+.qb-dark-mode .qb-dashboard .note-card:hover {
+  border-color: #6366f1;
+}
+
+.qb-dark-mode .qb-dashboard .note-card.pinned {
+  border-color: #6366f1;
+}
+
+.qb-dark-mode .qb-dashboard .card-title {
+  color: #f8fafc;
+}
+
+.qb-dark-mode .qb-dashboard .note-desc,
+.qb-dark-mode .qb-dashboard .card-text {
+  color: #cbd5e1;
+}
+
+.qb-dark-mode .qb-dashboard .note-tag {
+  background-color: #312e81;
+  color: #c7d2fe;
+}
+
+.qb-dark-mode .qb-dashboard .text-muted {
+  color: #94a3b8 !important;
+}
+
+.qb-dark-mode .qb-dashboard .text-secondary {
+  color: #94a3b8 !important;
+}
+
+.qb-dark-mode .qb-dashboard .text-primary {
+  color: #818cf8 !important;
+}
+
+.qb-dark-mode .qb-dashboard .text-danger {
+  color: #f87171 !important;
+}
+
+.qb-dark-mode .qb-dashboard .text-success {
+  color: #4ade80 !important;
+}
+
+.qb-dark-mode .qb-dashboard .text-warning {
+  color: #fbbf24 !important;
+}
+
+.qb-dark-mode .qb-dashboard .border-top {
+  border-color: var(--qb-dark-border) !important;
+}
+
+.qb-dark-mode .qb-note-action:hover:not(:disabled) {
+  background: #334155;
+}
+
+/* Archive and Trash */
+
+.qb-dark-mode .qb-archive-info {
+  background: #422006;
+  color: #fde68a;
+  border-color: #854d0e;
+}
+
+.qb-dark-mode .qb-trash-info {
+  background: #450a0a;
+  color: #fecaca;
+  border-color: #991b1b;
+}
+
+.qb-dark-mode .qb-status-archived {
+  background: #422006;
+  color: #fcd34d;
+}
+
+.qb-dark-mode .qb-status-trashed {
+  background: #450a0a;
+  color: #fca5a5;
+}
+
+/* Empty states */
+
+.qb-dark-mode .qb-empty-state {
+  color: var(--qb-dark-muted);
+}
+
+.qb-dark-mode .qb-empty-state h5 {
+  color: var(--qb-dark-text);
+}
+
+.qb-dark-mode .qb-empty-state > i {
+  color: #475569;
+}
+
+/* Edit Note modal */
+
+.qb-dark-mode .modal-content {
+  background-color: var(--qb-dark-surface);
+  color: var(--qb-dark-text);
+  border-color: var(--qb-dark-border);
+}
+
+.qb-dark-mode .modal-header,
+.qb-dark-mode .modal-footer {
+  border-color: var(--qb-dark-border);
+}
+
+.qb-dark-mode .modal-title {
+  color: var(--qb-dark-text);
+}
+
+.qb-dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Preserve the black navbar */
+
+.qb-dark-mode .navbar {
+  background-color: #000000 !important;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .qb-dashboard,
+  .qb-sidebar,
+  .qb-dashboard-main,
+  .qb-stat-card,
+  .qb-notes-section,
+  .qb-dashboard .note-card,
+  .qb-dashboard .form-control,
+  .qb-dashboard .modal-content,
+  .qb-theme-switch,
+  .qb-theme-switch-knob {
+    transition: none;
+  }
+}
+
+/* =========================================
+   FINAL FIX: FULL-WIDTH DASHBOARD LAYOUT
+========================================= */
+
+/* Remove parent container width restrictions */
+
+body:has(.qb-dashboard) .container:has(.qb-dashboard),
+body:has(.qb-dashboard) .container-fluid:has(.qb-dashboard) {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-top: 0 !important;
+  margin: 0 !important;
+}
+
+/* Make dashboard occupy the entire page */
+
+.qb-dashboard {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100vh - 56px);
+  margin: 0 !important;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* Align sidebar with the left edge */
+
+.qb-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  border-radius: 0;
+  padding: 24px 16px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Utilize all remaining screen space */
+
+.qb-dashboard-main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Full-width welcome banner */
+
+.qb-welcome-banner {
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Equal-width statistics cards */
+
+.qb-stats-grid {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Full-width notes section */
+
+.qb-notes-section {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Responsive tablet layout */
+
+@media (max-width: 1100px) {
+  .qb-sidebar {
+    width: 220px;
+  }
+
+  .qb-dashboard-main {
+    padding: 20px;
+  }
+
+  .qb-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Responsive mobile layout */
+
+@media (max-width: 900px) {
+  .qb-dashboard {
+    flex-direction: column;
+  }
+
+  .qb-sidebar {
+    width: 100%;
+    border-right: none;
+  }
+
+  .qb-dashboard-main {
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .qb-dashboard-main {
+    padding: 12px;
+  }
+
+  .qb-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .qb-notes-section {
+    padding: 15px;
+  }
+}
+/* =========================================
+   FIX: GAP BETWEEN NAVBAR AND DASHBOARD
+========================================= */
+
+/* Remove spacing from dashboard parent containers */
+
+body:has(.qb-dashboard) .container:has(.qb-dashboard),
+body:has(.qb-dashboard) .container-fluid:has(.qb-dashboard) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove spacing from additional parent wrappers */
+
+div:has(> .qb-dashboard) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove dashboard top spacing */
+
+.qb-dashboard {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Remove navbar bottom spacing */
+
+body:has(.qb-dashboard) .navbar {
+  margin-bottom: 0 !important;
+}
+
+/* Align sidebar directly below navbar */
+
+.qb-sidebar {
+  margin-top: 0 !important;
+}

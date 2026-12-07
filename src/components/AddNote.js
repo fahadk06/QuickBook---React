@@ -17,7 +17,7 @@ const AddNote = () => {
     }
 
   return (
-    <div className="qb-card p-4 my-4">
+    <div className="container my-3 qb-add-note-form">
       <h3 className="mb-3">Add a Note</h3> 
         <form>
           <div className="mb-3">
