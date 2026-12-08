@@ -263,3 +263,6 @@ body.qb-dark-mode {
     margin-bottom: 10px;
   }
 }
+.qb-alert-wrapper {
+  display: contents;
+}
